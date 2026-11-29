@@ -162,3 +162,8 @@ figure.poem figcaption {
 .prose th, .prose td { text-align: left; vertical-align: top; padding: .4rem .5rem .4rem 0; border-bottom: 1px solid #2a2418; }
 .prose th { border-bottom: 1px solid var(--primary); color: var(--accent); }
 .archive-badge { font-size: .78em; color: #665a4a; font-style: italic; margin: -0.6rem 0 1.6rem; }
+
+/* ── Percorso e indice di pagina ── */
+p.crumb, p.toc { font-size: .85rem; color: #665a4a; margin: 0 0 1.4rem; }
+p.crumb a, p.toc a, p.crumb a:visited, p.toc a:visited { color: #665a4a; border-bottom: 1px dotted #665a4a; }
+p.crumb a:hover, p.toc a:hover { background: transparent; color: var(--accent); border-bottom-color: var(--accent); }
