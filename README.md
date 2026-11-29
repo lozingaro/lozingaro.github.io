@@ -35,6 +35,7 @@ public/                  quello che viene pubblicato
 
 - Titolo della scheda: `pagina — lozingaro`.
 - In cima a ogni pagina, tranne la home, una riga di percorso (`<p class="crumb">`); nelle pagine lunghe, sotto il titolo, un indice di una riga (`<p class="toc">`) e un `id` su ogni titolo.
+- Foto: lato lungo al massimo 1600 px, `loading="lazy"` e `width`/`height` dichiarati.
 - I colori cambiano con il mese (`data-month`, impostato da una riga di JavaScript in ogni pagina): sono tutti in `main.css`.
 
 ## In locale
