@@ -3,63 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- Security: Enforce HTTPS -->
-    
-    <!-- Performance: Preconnect and DNS prefetch -->
-    
-    <title>stefano zingaro</title>
-    <meta name="description" content="Academic website - Stefano Pio Zingaro">
-    
+    <title>pagina non trovata — lozingaro</title>
+    <meta name="description" content="pagina non trovata">
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="apple-touch-icon" sizes="76x76" href="/assets/img/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+    <script>document.documentElement.dataset.month=new Date().getMonth();</script>
   </head>
 
   <body>
-    <header class="site-header" role="banner">
-      <div class="wrapper">
-        <a class="site-title" rel="author" href="/">stefano zingaro</a>
-        <nav class="site-nav">
-          <div class="menu-icon" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="trigger">
-            <a class="page-link" href="/teaching/">didattica</a>
-            <a class="page-link" href="/talks/">conferenze</a>
-            <a class="page-link" href="/poetry/">poesia</a>
-            <a class="page-link" href="/projects/">progetti</a>
-          </div>
-        </nav>
-      </div>
-    </header>
-
     <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
+      <div class="wrapper prose">
 
-<div class="container">
-  <h1>404</h1>
+<h1>404</h1>
 
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+<p>Pagina non trovata.</p>
+
+<p><a href="/">lozingaro</a></p>
 
       </div>
     </main>
@@ -69,42 +30,5 @@
             <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>
         </div>
     </footer>
-
-    <!-- Lazy loading script for images -->
-    <script>
-      if ('loading' in HTMLImageElement.prototype) {
-        // Native lazy loading is supported
-      } else {
-        // Fallback for browsers che don't support native lazy loading
-        const images = document.querySelectorAll('img[loading="lazy"]');
-        const imageObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.src = entry.target.dataset.src;
-              observer.unobserve(entry.target);
-            }
-          });
-        });
-        images.forEach(img => imageObserver.observe(img));
-      }
-    </script>
-    <script>
-      function toggleMenu() {
-        const menuIcon = document.querySelector(".menu-icon");
-        const trigger = document.querySelector(".site-nav .trigger");
-        menuIcon.classList.toggle("active");
-        trigger.classList.toggle("active");
-      }
-      
-      // Close menu when clicking outside
-      document.addEventListener("click", function(event) {
-        const nav = document.querySelector(".site-nav");
-        const menuIcon = document.querySelector(".menu-icon");
-        if (!nav.contains(event.target)) {
-          menuIcon.classList.remove("active");
-          document.querySelector(".site-nav .trigger").classList.remove("active");
-        }
-      });
-    </script>
   </body>
 </html>
