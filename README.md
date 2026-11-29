@@ -8,7 +8,7 @@ HTML scritto a mano, un solo foglio di stile, nessuna dipendenza e nessuna fase 
 
 | Indirizzo | Cosa |
 |---|---|
-| `/` | home: l'elenco del sito e dei progetti esterni |
+| `/` | home: in due blocchi, prima le cose scritte qui (quaderno, poesie e canti, archivio didaflow), poi i progetti esterni |
 | `/quaderno/` | appunti di campo e di viaggio: funghi, giappone, sud-est asiatico, messico, marocco, vela, posti, letture |
 | `/poetics/` | poesie e canti (l'indirizzo è rimasto quello vecchio, così i link non si rompono) |
 | `/archivio-didaflow/` | documenti d'archivio su Didaflow |
