@@ -99,6 +99,7 @@ ul.projects li {
 ul.projects li:first-child {
   border-top: 1px solid #2a2418;
 }
+ul.projects + ul.projects { margin-top: 2rem; }
 
 /* ── Poesia ── */
 figure.poem {
