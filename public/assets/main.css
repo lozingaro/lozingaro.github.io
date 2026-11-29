@@ -168,3 +168,6 @@ figure.poem figcaption {
 p.crumb, p.toc { font-size: .85rem; color: #665a4a; margin: 0 0 1.4rem; }
 p.crumb a, p.toc a, p.crumb a:visited, p.toc a:visited { color: #665a4a; border-bottom: 1px dotted #665a4a; }
 p.crumb a:hover, p.toc a:hover { background: transparent; color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Data di aggiornamento nell'indice ── */
+time.data { font-size: .75rem; color: #665a4a; margin-left: .4rem; white-space: nowrap; }
