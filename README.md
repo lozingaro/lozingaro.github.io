@@ -8,7 +8,7 @@ HTML scritto a mano, un solo foglio di stile, nessuna dipendenza e nessuna fase 
 
 | Indirizzo | Cosa |
 |---|---|
-| `/` | home: l'elenco del sito e dei progetti esterni |
+| `/` | home: in due blocchi, prima le cose scritte qui (quaderno, poesie e canti, archivio didaflow), poi i progetti esterni |
 | `/quaderno/` | appunti di campo e di viaggio: funghi, giappone, sud-est asiatico, messico, marocco, vela, posti, letture |
 | `/poetics/` | poesie e canti (l'indirizzo è rimasto quello vecchio, così i link non si rompono) |
 | `/archivio-didaflow/` | documenti d'archivio su Didaflow |
@@ -35,6 +35,8 @@ public/                  quello che viene pubblicato
 
 - Titolo della scheda: `pagina — lozingaro`.
 - In cima a ogni pagina, tranne la home, una riga di percorso (`<p class="crumb">`); nelle pagine lunghe, sotto il titolo, un indice di una riga (`<p class="toc">`) e un `id` su ogni titolo.
+- Foto: lato lungo al massimo 1600 px, `loading="lazy"` e `width`/`height` dichiarati.
+- Ogni voce dell'indice del quaderno porta la data dell'ultimo aggiornamento della pagina (`<time class="data">`): quando cambi il contenuto di una pagina, aggiorna la data a mano.
 - I colori cambiano con il mese (`data-month`, impostato da una riga di JavaScript in ogni pagina): sono tutti in `main.css`.
 
 ## In locale
