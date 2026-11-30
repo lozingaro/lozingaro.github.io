@@ -118,6 +118,17 @@ figure.poem blockquote {
   line-height: 2.2;
   margin-bottom: .5rem;
 }
+figure.poem .titolo {
+  font-size: .8rem;
+  color: #665a4a;
+  margin: 0 0 .6rem;
+}
+figure.poem blockquote p {
+  margin: 0 0 1.4rem;
+}
+figure.poem blockquote p:last-child {
+  margin-bottom: 0;
+}
 figure.poem figcaption {
   font-size: .8rem;
   color: #665a4a;
