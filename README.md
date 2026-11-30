@@ -8,10 +8,13 @@ HTML scritto a mano, un solo foglio di stile, nessuna dipendenza e nessuna fase 
 
 | Indirizzo | Cosa |
 |---|---|
-| `/` | home: in due blocchi, prima le cose scritte qui (quaderno, poesie e canti, archivio didaflow), poi i progetti esterni |
+| `/` | home: tre blocchi, oggi (Didaflow, progetti), prima (CV), personale (quaderno, poesie e canti) |
 | `/quaderno/` | appunti di campo e di viaggio: funghi, giappone, sud-est asiatico, messico, marocco, vela, posti, letture |
 | `/poetics/` | poesie e canti (l'indirizzo è rimasto quello vecchio, così i link non si rompono) |
-| `/archivio-didaflow/` | documenti d'archivio su Didaflow |
+| `/didaflow/` | Didaflow: la pagina e i cinque documenti di visione, strategia e implementazione |
+| `/progetti/` | progetti di oggi e di prima, con i repo |
+| `/cv/` | curriculum |
+| `/archivio-didaflow/…` | solo pagine di rimando verso `/didaflow/…` (GitHub Pages non fa reindirizzamenti) |
 | `/404.html` | pagina di errore, con un solo link alla home |
 
 ## Struttura
@@ -23,7 +26,10 @@ public/                  quello che viene pubblicato
 ├── robots.txt
 ├── quaderno/<viaggio>/  una cartella per appunto, con index.html (e img/ se ha foto)
 ├── poetics/
-├── archivio-didaflow/
+├── didaflow/
+├── progetti/
+├── cv/
+├── archivio-didaflow/   pagine di rimando
 └── assets/
     ├── main.css         l'unico foglio di stile
     ├── img/             icone e immagini condivise
