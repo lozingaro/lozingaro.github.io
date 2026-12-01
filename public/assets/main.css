@@ -173,7 +173,7 @@ figure.poem figcaption {
 .prose table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: .85rem; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: .4rem .5rem .4rem 0; border-bottom: 1px solid #2a2418; }
 .prose th { border-bottom: 1px solid var(--primary); color: var(--accent); }
-.archive-badge { font-size: .78em; color: #665a4a; font-style: italic; margin: -0.6rem 0 1.6rem; }
+.nota-data { font-size: .78em; color: #665a4a; font-style: italic; margin: -0.6rem 0 1.6rem; }
 
 /* ── Percorso e indice di pagina ── */
 p.crumb, p.toc { font-size: .85rem; color: #665a4a; margin: 0 0 1.4rem; }
@@ -182,3 +182,13 @@ p.crumb a:hover, p.toc a:hover { background: transparent; color: var(--accent); 
 
 /* ── Data di aggiornamento nell'indice ── */
 time.data { font-size: .75rem; color: #665a4a; margin-left: .4rem; white-space: nowrap; }
+
+/* ── Home: tre blocchi, impilati su telefono ── */
+.blocchi { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2.4rem; margin: 1.6rem 0 0; }
+.blocchi h2 { font-size: 1rem; letter-spacing: .08em; margin: 0 0 .6rem; }
+.blocchi ul.projects + ul.projects { margin-top: 0; }
+.voce { display: block; }
+.voce-nota { display: block; font-size: .75rem; color: #665a4a; margin-top: .15rem; }
+.wrapper.larga { max-width: 980px; }
+.home-nome { margin: 0 0 1.6rem; max-width: 600px; }
+.site-footer .contatto { margin-right: .8rem; }
