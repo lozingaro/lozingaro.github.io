@@ -9,7 +9,7 @@ HTML scritto a mano, un solo foglio di stile, nessuna dipendenza e nessuna fase 
 | Indirizzo | Cosa |
 |---|---|
 | `/` | home: tre blocchi, oggi (Didaflow, progetti), prima (CV), personale (quaderno, poesie e canti) |
-| `/quaderno/` | appunti di campo e di viaggio: funghi, giappone, sud-est asiatico, messico, marocco, vela, posti, letture |
+| `/quaderno/` | appunti di campo e di viaggio: funghi, giappone, sud-est asiatico, messico, calendario maya, marocco, vela, posti, letture |
 | `/poetics/` | poesie e canti (l'indirizzo è rimasto quello vecchio, così i link non si rompono) |
 | `/didaflow/` | Didaflow: la pagina e i cinque documenti di visione, strategia e implementazione |
 | `/progetti/` | progetti di oggi e di prima, con i repo |
