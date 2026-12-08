@@ -148,13 +148,17 @@
     const piu = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
     const lunedi = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return piu(x, -((x.getDay() + 6) % 7)); };
 
-    const oggi = new Date(), m = maya(oggi);
-    $("oggi-cifra").innerHTML = cifra(m.num, 96);
-    $("oggi-data").textContent = data(oggi) + " " + oggi.getFullYear();
-    $("oggi-nome").textContent = m.num + " " + m.s[1] + " (" + m.s[0] + ")";
-    $("oggi-chiave").textContent = m.s[2];
-    $("oggi-testo").textContent = m.s[3];
-    $("oggi-dati").textContent = "Haab' " + m.haab + " · computo lungo " + m.lc + " · giorno " + m.tre + " di 13 nella tredicina di " + m.treS[1];
+    let oggi = new Date();
+    function mostraOggi() {
+      const m = maya(oggi);
+      $("oggi-cifra").innerHTML = cifra(m.num, 96);
+      $("oggi-data").textContent = data(oggi) + " " + oggi.getFullYear();
+      $("oggi-nome").textContent = m.num + " " + m.s[1] + " (" + m.s[0] + ")";
+      $("oggi-chiave").textContent = m.s[2];
+      $("oggi-testo").textContent = m.s[3];
+      $("oggi-dati").textContent = "Haab' " + m.haab + " · computo lungo " + m.lc + " · giorno " + m.tre + " di 13 nella tredicina di " + m.treS[1];
+    }
+    mostraOggi();
 
     let inizio = lunedi(oggi);
     function settimana() {
@@ -171,6 +175,23 @@
     $("dopo").addEventListener("click", () => { inizio = piu(inizio, 7); settimana(); });
     $("ora").addEventListener("click", () => { inizio = lunedi(oggi); settimana(); });
     settimana();
+
+    // a mezzanotte (o al ritorno sulla pagina, se il telefono dormiva) passa al giorno nuovo
+    function controllaGiorno() {
+      const ora = new Date();
+      if (ora.toDateString() !== oggi.toDateString()) {
+        const eraQui = inizio.getTime() === lunedi(oggi).getTime();
+        oggi = ora;
+        mostraOggi();
+        if (eraQui) inizio = lunedi(oggi);
+        settimana();
+      }
+      const domani = new Date(ora.getFullYear(), ora.getMonth(), ora.getDate() + 1);
+      clearTimeout(controllaGiorno.t);
+      controllaGiorno.t = setTimeout(controllaGiorno, domani - ora + 1000);
+    }
+    controllaGiorno();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) controllaGiorno(); });
 
     function nawal(v) {
       const [y, mo, d] = v.split("-").map(Number);
