@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>calendario maya — lozingaro</title>
+    <meta name="description" content="il giorno di oggi nel calendario maya k'iche', la settimana con i segni dello Tzolk'in e il calcolo del nawal">
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+    <script>document.documentElement.dataset.month=new Date().getMonth();</script>
+    <style>
+      .oggi { display: flex; gap: 1.4rem; align-items: center; margin: 0 0 1rem; }
+      .cifra { color: var(--accent); flex: none; }
+      .cifra svg { display: block; }
+      .oggi .nome { font-size: 1.3rem; color: #ddd4c4; margin: 0; }
+      .chiave { color: var(--accent); margin: 0 0 .3rem; }
+      .piccolo { font-size: .8rem; color: #665a4a; }
+      .giorni { list-style: none; margin: 0 0 1rem; padding: 0; }
+      .giorni li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #2a2418; }
+      .giorni li:first-child { border-top: 1px solid #2a2418; }
+      .giorni li.qui { background: color-mix(in srgb, var(--primary) 22%, transparent); }
+      .giorni .cifra { display: flex; justify-content: center; padding-top: .3rem; color: #887a6a; }
+      .giorni li.qui .cifra { color: var(--accent); }
+      .giorni p { margin: 0; }
+      .comandi { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+      .comandi button, form button, form input {
+        font: inherit; color: #ddd4c4; background: transparent;
+        border: 1px solid #3a3226; min-height: 44px; padding: 0 .8rem;
+      }
+      .comandi button:hover, form button:hover { background: var(--accent); color: #18150f; }
+      button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: 0 0 1rem; }
+      form label { display: grid; gap: .2rem; font-size: .85rem; }
+      input { color-scheme: dark; }
+      #nawal:empty { display: none; }
+    </style>
+  </head>
+
+  <body>
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper prose">
+
+<p class="crumb"><a href="/">lozingaro</a> › <a href="/quaderno/">quaderno</a> › calendario maya</p>
+
+<h1>Calendario maya</h1>
+
+<p class="toc"><a href="#oggi">Oggi</a> · <a href="#settimana">La settimana</a> · <a href="#nawal-h">Il nawal</a> · <a href="#segni">I venti segni</a> · <a href="#come-funziona">Come funziona</a></p>
+
+<p>Lo Tzolk'in, il calendario rituale di 260 giorni, nel conteggio tradizionale k'iche' che i custodi dei giorni (aj q'ij) degli altopiani del Guatemala usano ancora. Ogni giorno ha un numero da 1 a 13 e uno dei venti segni; qui li metto accanto alle date del nostro calendario, con il significato e un consiglio per la giornata.</p>
+
+<h2 id="oggi">Oggi</h2>
+<div class="oggi">
+  <div class="cifra" id="oggi-cifra"></div>
+  <div>
+    <p class="piccolo" id="oggi-data"></p>
+    <p class="nome" id="oggi-nome"></p>
+    <p class="chiave" id="oggi-chiave"></p>
+  </div>
+</div>
+<p id="oggi-testo"></p>
+<p class="piccolo" id="oggi-dati"></p>
+
+<h2 id="settimana">La settimana</h2>
+<div class="comandi">
+  <button type="button" id="prima" aria-label="Settimana precedente">← prima</button>
+  <button type="button" id="ora">oggi</button>
+  <button type="button" id="dopo" aria-label="Settimana successiva">dopo →</button>
+</div>
+<p class="piccolo" id="sett-titolo"></p>
+<ol class="giorni" id="giorni"></ol>
+
+<h2 id="nawal-h">Il nawal</h2>
+<p>Il segno del giorno di nascita è il nawal, il carattere che accompagna la persona.</p>
+<form id="modulo">
+  <label>data di nascita <input type="date" id="nascita" required></label>
+  <button type="submit">calcola</button>
+</form>
+<div class="oggi" id="nawal"></div>
+
+<h2 id="segni">I venti segni</h2>
+<table>
+  <thead><tr><th>k'iche'</th><th>yucateco</th><th>significato</th></tr></thead>
+  <tbody id="tabella"></tbody>
+</table>
+
+<h2 id="come-funziona">Come funziona</h2>
+<p>Lo Tzolk'in combina 13 numeri e 20 segni: ogni giorno avanzano entrambi di uno, e la stessa coppia ritorna dopo 260 giorni. Il numero dà l'intensità: da 1 a 3 è un'energia lieve, buona per iniziare con delicatezza; da 4 a 9 è equilibrata; da 10 a 13 è forte, adatta alle cose importanti ma da maneggiare con cura. Una tredicina è il tratto di 13 giorni che parte da un 1 e prende il nome da quel segno.</p>
+<p>Accanto gira lo Haab', l'anno di 365 giorni: 18 mesi di 20 giorni e i 5 giorni del Wayeb', considerati pericolosi. Il computo lungo conta i giorni dalla data di origine dell'11 agosto 3114 a.C.: il 21 dicembre 2012 si è chiuso il tredicesimo bak'tun (4 Ajpu 3 K'ank'in, 13.0.0.0.0).</p>
+<p class="nota-data">I calcoli usano la correlazione GMT (584283). I significati sono una sintesi della tradizione k'iche', che varia da comunità a comunità e da un custode all'altro. Il conteggio Dreamspell di José Argüelles è un'altra cosa e cade su giorni diversi.</p>
+
+      </div>
+    </main>
+
+    <footer class="site-footer h-card">
+        <div class="wrapper">
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>
+        </div>
+    </footer>
+
+    <script>
+    {
+    const S = [
+      ["Imix","Imox","acqua e sogno","Giornata di intuizione e forze profonde. Lascia spazio all'ascolto; rimanda le decisioni impulsive."],
+      ["Ik'","Iq'","vento e respiro","Favorevole alla comunicazione, a telefonate e messaggi. Attenzione agli scatti d'ira."],
+      ["Ak'bal","Aq'ab'al","alba","Buona per iniziare, rinnovare, fare richieste e proposte. Ciò che è nascosto viene alla luce."],
+      ["K'an","K'at","rete","Ciò che si intreccia: legami, debiti, nodi. Giorno per sciogliere problemi e mettere ordine nei conti."],
+      ["Chikchan","Kan","serpente piumato","Energia, giustizia, saggezza. Adatto a lavori che chiedono forza e chiarezza; evita gli eccessi."],
+      ["Kimi","Kame","morte e antenati","Pace e trasformazione. Buono per chiudere cicli, chiedere consiglio, onorare chi è venuto prima."],
+      ["Manik'","Kej","cervo","Autorità e responsabilità, i quattro pilastri. Favorevole a guidare, assumere incarichi, stare nella natura."],
+      ["Lamat","Q'anil","seme","Abbondanza e fertilità. Ottimo per avviare progetti, seminare, questioni di denaro."],
+      ["Muluk","Toj","offerta","Il giorno del pagamento: saldare debiti, restituire, fare doni. Ciò che non si paga pesa."],
+      ["Ok","Tz'i'","cane","Legge, autorità, lealtà. Adatto a questioni legali e contratti; attenzione ai vizi."],
+      ["Chuwen","B'atz'","filo","Il tempo che si tesse: arti, creatività, inizi, unioni. Buono per progetti creativi e accordi a lungo termine."],
+      ["Eb'","E","cammino","Viaggi, destino, strade. Favorevole agli spostamenti, agli affari e a scegliere una direzione."],
+      ["B'en","Aj","canna","Casa, famiglia, crescita. Giorno per la cura domestica, i figli, l'autorità mite."],
+      ["Ix","I'x","giaguaro","Forza della Terra e del femminile. Buono per la natura, l'agire discreto e determinato."],
+      ["Men","Tz'ikin","uccello","Visione, fortuna, intermediazione. Favorevole ad affari, denaro, amore e richieste."],
+      ["K'ib'","Ajmaq","perdono","Riconoscere errori e riconciliarsi. Giorno per chiedere scusa e alleggerire i rapporti."],
+      ["Kab'an","No'j","pensiero","Saggezza, idee, conoscenza. Ottimo per decidere, studiare, pianificare."],
+      ["Etz'nab'","Tijax","ossidiana","Taglio e guarigione. Recidi ciò che nuoce; evita liti, perché le parole tagliano."],
+      ["Kawak","Kawoq","tempesta","Comunità e famiglia, ma anche problemi e chiacchiere. Buono per il lavoro di gruppo; affronta i conflitti apertamente."],
+      ["Ajaw","Ajpu","sole","Il giorno del Signore, di Hunahpú: compimento, vittoria, arte. Adatto alle cose importanti."]
+    ];
+    const HM = ["Pop","Wo","Sip","Sotz'","Sek","Xul","Yaxk'in","Mol","Ch'en","Yax","Sak'","Keh","Mak","K'ank'in","Muwan","Pax","K'ayab","Kumk'u","Wayeb'"];
+    const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+    const GG = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+    const $ = id => document.getElementById(id);
+    const md = (a, b) => ((a % b) + b) % b;
+
+    function maya(d) {
+      const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + 2440588 - 584283;
+      const t = md(n + 3, 13), si = md(n + 19, 20), h = md(n + 348, 365);
+      let r = n; const lc = [];
+      for (const u of [144000, 7200, 360, 20, 1]) { lc.push(Math.floor(r / u)); r = r % u; }
+      return { num: t + 1, s: S[si], haab: (h % 20) + " " + HM[Math.floor(h / 20)], lc: lc.join("."), tre: t + 1, treS: S[md(si - t, 20)] };
+    }
+    function cifra(n, w) {
+      const bars = Math.floor(n / 5), dots = n % 5, bh = w * .16, gap = w * .08, r = w * .085;
+      const hd = dots ? r * 2 + gap : 0, H = hd + bars * (bh + gap);
+      let o = "", y = 0;
+      if (dots) { let x = (w - (dots * r * 2 + (dots - 1) * r * .9)) / 2 + r; for (let i = 0; i < dots; i++) { o += `<circle cx="${x}" cy="${r}" r="${r}"/>`; x += r * 2.9; } y = hd; }
+      for (let i = 0; i < bars; i++) { o += `<rect x="0" y="${y}" width="${w}" height="${bh}" rx="${bh / 2}"/>`; y += bh + gap; }
+      return `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" fill="currentColor" role="img" aria-label="${n} in cifre maya">${o}</svg>`;
+    }
+    const data = d => GG[d.getDay()] + " " + d.getDate() + " " + MESI[d.getMonth()];
+    const piu = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const lunedi = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return piu(x, -((x.getDay() + 6) % 7)); };
+
+    const oggi = new Date(), m = maya(oggi);
+    $("oggi-cifra").innerHTML = cifra(m.num, 96);
+    $("oggi-data").textContent = data(oggi) + " " + oggi.getFullYear();
+    $("oggi-nome").textContent = m.num + " " + m.s[1] + " (" + m.s[0] + ")";
+    $("oggi-chiave").textContent = m.s[2];
+    $("oggi-testo").textContent = m.s[3];
+    $("oggi-dati").textContent = "Haab' " + m.haab + " · computo lungo " + m.lc + " · giorno " + m.tre + " di 13 nella tredicina di " + m.treS[1];
+
+    let inizio = lunedi(oggi);
+    function settimana() {
+      const fine = piu(inizio, 6), q = oggi.toDateString();
+      $("sett-titolo").textContent = "dal " + inizio.getDate() + " " + MESI[inizio.getMonth()] + " al " + fine.getDate() + " " + MESI[fine.getMonth()] + " " + fine.getFullYear();
+      let h = "";
+      for (let i = 0; i < 7; i++) {
+        const d = piu(inizio, i), x = maya(d), qui = d.toDateString() === q;
+        h += `<li${qui ? ' class="qui"' : ""}><div class="cifra">${cifra(x.num, 36)}</div><div><p class="piccolo">${data(d)}${qui ? " · oggi" : ""}</p><p>${x.num} ${x.s[1]} <span class="piccolo">${x.s[0]}</span> — <span class="chiave">${x.s[2]}</span></p><p>${x.s[3]}</p></div></li>`;
+      }
+      $("giorni").innerHTML = h;
+    }
+    $("prima").addEventListener("click", () => { inizio = piu(inizio, -7); settimana(); });
+    $("dopo").addEventListener("click", () => { inizio = piu(inizio, 7); settimana(); });
+    $("ora").addEventListener("click", () => { inizio = lunedi(oggi); settimana(); });
+    settimana();
+
+    function nawal(v) {
+      const [y, mo, d] = v.split("-").map(Number);
+      if (!y) return;
+      const x = maya(new Date(y, mo - 1, d));
+      $("nawal").innerHTML = `<div class="cifra">${cifra(x.num, 60)}</div><div><p class="nome">${x.num} ${x.s[1]} (${x.s[0]})</p><p class="chiave">${x.s[2]}</p><p>${x.s[3]}</p></div>`;
+    }
+    $("modulo").addEventListener("submit", e => {
+      e.preventDefault();
+      nawal($("nascita").value);
+      try { localStorage.setItem("maya-nascita", $("nascita").value); } catch (x) {}
+    });
+    try { const v = localStorage.getItem("maya-nascita"); if (v) { $("nascita").value = v; nawal(v); } } catch (x) {}
+
+    $("tabella").innerHTML = S.map(s => `<tr><td>${s[1]}</td><td>${s[0]}</td><td>${s[2]}</td></tr>`).join("");
+    }
+    </script>
+  </body>
+</html>
