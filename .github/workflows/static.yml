@@ -33,6 +33,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Generate CV PDFs
+        # i PDF del CV si rigenerano dalle pagine /cv/ e /cv/en/ a ogni pubblicazione
+        run: |
+          mkdir -p public/assets/pdf
+          python3 -m http.server 8000 --directory public >/dev/null 2>&1 &
+          sleep 2
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf=public/assets/pdf/cv-it.pdf http://localhost:8000/cv/
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf=public/assets/pdf/cv-en.pdf http://localhost:8000/cv/en/
+          ls -la public/assets/pdf/cv-*.pdf
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
