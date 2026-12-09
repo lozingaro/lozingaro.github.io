@@ -43,7 +43,7 @@ jobs:
           google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf=public/assets/pdf/cv-en.pdf http://localhost:8000/cv/en/
           ls -la public/assets/pdf/cv-*.pdf
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           # Upload entire repository
           path: 'public'
