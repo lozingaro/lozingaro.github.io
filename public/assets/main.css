@@ -173,3 +173,27 @@ time.data { font-size: .75rem; color: #665a4a; margin-left: .4rem; white-space: 
 .wrapper.larga { max-width: 980px; }
 .home-nome { margin: 0 0 1.6rem; max-width: 600px; }
 .site-footer .contatto { margin-right: .8rem; }
+
+/* ── Link per scaricare il CV ── */
+p.scarica { font-size: .9rem; margin: 0 0 1.4rem; }
+
+.solo-stampa { display: none; }
+
+/* ── Stampa e PDF del CV ── */
+@media print {
+  @page { margin: 16mm 16mm; }
+  body { background: #fff; background-image: none; color: #111; font-family: Georgia, "Times New Roman", serif; font-size: 10pt; line-height: 1.4; min-height: 0; display: block; }
+  .prose h2 { margin: 1.2rem 0 .5rem; padding-top: .5rem; }
+  .prose h3 { margin: .8rem 0 .2rem; }
+  .prose p, .prose ul { margin-bottom: .5rem; }
+  .site-footer, p.crumb, p.toc, p.scarica { display: none; }
+  .solo-stampa { display: block; font-size: 9pt; color: #444; margin: 0 0 .3rem; }
+  .page-content { padding: 0; }
+  .wrapper { max-width: none; padding: 0; }
+  a, a:visited { color: #111; border-bottom: none; }
+  .prose h1, .prose h3 { color: #111; text-shadow: none; opacity: 1; }
+  .prose h2 { color: #111; border-top: 1px solid #999; break-after: avoid; }
+  .prose h3 { break-after: avoid; }
+  .nota-data { color: #444; }
+  li, p { break-inside: avoid; }
+}

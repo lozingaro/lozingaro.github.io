@@ -21,64 +21,49 @@
 <h1>Dal dato alla simulazione</h1>
 <p class="nota-data">3 settembre 2026</p>
 
-<p>Didaflow è una piattaforma per trasformare dati educativi grezzi in conoscenza operativa sui corsi di studio (programmi), con un approccio "programma-centrico": spostiamo l'attenzione dall'individuo (lo studente) al contesto (il programma). Invece di chiedere "perché lo studente abbandona?", chiediamo "quali caratteristiche del programma favoriscono o ostacolano regolarità, qualità e continuità?".</p>
+<p>Didaflow trasforma i dati grezzi di un ateneo in conoscenza utile sui corsi di studio. Il punto di vista è il corso, non lo studente: invece di chiedere «perché questo studente abbandona?», chiediamo «che cosa, nel corso, aiuta o ostacola chi lo frequenta?».</p>
 
-<h2>1. Input: dati grezzi (multi-sorgente)</h2>
-
-<p>Didaflow importa e integra dati che le istituzioni devono monitorare (anche per direttive ESG) e dati aggiuntivi utili per ricerca e governance.</p>
-
+<h2 id="dati">1. I dati di partenza</h2>
+<p>Didaflow raccoglie i dati che gli atenei devono già monitorare, anche per le linee guida europee sulla qualità (ESG), e quelli utili per la ricerca e per decidere:</p>
 <ul>
-<li>Risultati e carriera: esiti esami, progressione CFU, tentativi, tempi, status (attivo, abbandono, laurea).</li>
-<li>Opinioni sugli insegnamenti (OPIS / satisfaction): qualità percepita, carico, organizzazione, ecc.</li>
-<li>Questionari motivazionali (quando disponibili): autoefficacia, motivazione, ansia, gestione del tempo, ecc.</li>
-<li>Interventi e cambiamenti: azioni su insegnamenti e programmi (materiali, metodi, tutorato, cambi regolamento/ordinamento, ecc.).</li>
+<li><strong>Carriere</strong>: esami, crediti, tentativi, tempi, stato (in corso, ritirato, laureato).</li>
+<li><strong>Opinioni sugli insegnamenti</strong> (OPIS): qualità percepita, carico di lavoro, organizzazione.</li>
+<li><strong>Questionari sulla motivazione</strong>, quando ci sono: fiducia nelle proprie capacità, motivazione, ansia, gestione del tempo.</li>
+<li><strong>Interventi e cambiamenti</strong>: nuovi materiali e metodi, tutorato, modifiche al regolamento o all'ordinamento.</li>
 </ul>
 
-<h2>2. Layer di Facts: archivio per anno accademico</h2>
-
-<p>I dati grezzi vengono normalizzati e sintetizzati in "facts" (fotografie aggregate per anno accademico) a diversi livelli:</p>
-
+<h2 id="archivio">2. Un archivio per anno accademico</h2>
+<p>I dati vengono ripuliti e riassunti in fotografie annuali, su tre livelli:</p>
 <ul>
-<li>Student-level facts (aggregati/derivati): indicatori di carriera e profili (non per "valutare lo studente", ma per descrivere la popolazione del programma).</li>
-<li>Teaching-year facts: metriche per insegnamento (performance, satisfaction, tentativi, segnali di criticità) e storia di interventi sul teaching.</li>
-<li>Program-year facts: metriche e segnali a livello di programma (es. questionari motivazionali aggregati, cambi ordinamento/regole, interventi strutturali).</li>
+<li><strong>Studenti</strong>, sempre in forma aggregata: servono a descrivere chi frequenta il corso, non a giudicare il singolo.</li>
+<li><strong>Insegnamenti</strong>: risultati, soddisfazione, tentativi, segnali di difficoltà e storia degli interventi.</li>
+<li><strong>Corso di studio</strong>: motivazione media, cambi di regole, interventi sulla struttura.</li>
 </ul>
 
-<h2>3. KPI: indicatori di qualità e mediatori</h2>
-
-<p>Dai facts si calcolano KPI:</p>
-
+<h2 id="indicatori">3. Indicatori e mediatori</h2>
+<p>Dalle fotografie si calcolano due tipi di indicatori:</p>
 <ul>
-<li>KPI "compliance" (es. ANVUR / nazionali / europei) quando i dati minimi sono disponibili.</li>
-<li>KPI interni e "mediatori" che spiegano il meccanismo dell'impatto: performance, soddisfazione, motivazione, ecc.</li>
+<li>quelli richiesti dall'esterno (ANVUR, norme nazionali ed europee), quando i dati minimi ci sono;</li>
+<li>quelli interni, i <em>mediatori</em>, che spiegano come un intervento produce un effetto: risultati, soddisfazione, motivazione.</li>
 </ul>
+<p>Non tutti i mediatori si possono sempre misurare. Se manca una fonte, per esempio i questionari sulla motivazione, la piattaforma lo dice chiaramente invece di stimare a vuoto.</p>
 
-<p>Non tutti i mediatori sono sempre misurabili: se manca una sorgente (es. motivazionale), quel mediatore non è calcolabile e la piattaforma deve esplicitare la mancanza.</p>
-
-<h2>4. Flow e Views: prima–durante–dopo il programma</h2>
-
-<p>Didaflow rappresenta il "flow" del programma come sistema logico per anno accademico:</p>
-
+<h2 id="percorso">4. Prima, durante e dopo il corso</h2>
+<p>Ogni anno accademico il corso si legge come un percorso in tre tempi:</p>
 <ul>
-<li>Attrattività (prima): funnel pre-enrollment (candidati → ammessi → pre-iscritti → immatricolati).</li>
-<li>Regolarità (durante): teaching flow e progressione (colli di bottiglia, tempi, tentativi, soddisfazione).</li>
-<li>Occupabilità (dopo): outcome post-graduation (occupati 6/12 mesi, ulteriore formazione, altri esiti).</li>
+<li><strong>Prima: attrattività.</strong> Da chi si candida a chi si immatricola.</li>
+<li><strong>Durante: regolarità.</strong> Come si avanza negli insegnamenti, dove ci si blocca, quanto tempo serve, quanto si è soddisfatti.</li>
+<li><strong>Dopo: occupabilità.</strong> Lavoro a 6 e 12 mesi, altri studi, altri esiti.</li>
 </ul>
+<p>Sono tre letture dello stesso sistema, non tre prodotti diversi.</p>
 
-<p>Le views sono diverse "letture" dello stesso sistema, non prodotti separati.</p>
+<h2 id="simulazione">5. Simulare gli interventi</h2>
+<p>Un intervento, su un insegnamento o sull'intero corso, viene simulato come un cambiamento dei mediatori misurabili (per esempio la percentuale di esami superati, la soddisfazione o la motivazione). Il risultato è uno scenario che mostra come cambierebbero gli indicatori e il percorso.</p>
+<p>Se un mediatore non si può misurare, l'effetto su quella parte non si stima, e la piattaforma lo segnala insieme al grado di fiducia della stima.</p>
+<p>Lo scopo è aiutare a decidere con prudenza, partendo da interventi già provati altrove e adattati al contesto, senza mai spostare l'attenzione sul singolo studente.</p>
 
-<h2>5. Simulazione interventi: evidence-based, mediator-driven</h2>
-
-<p>La simulazione applica interventi (su insegnamento o programma) come variazioni sui mediatori misurabili (es. pass_rate, satisfaction, motivazione) e produce uno scenario che modifica i KPI e la lettura del flow (attrattività/regolarità/occupabilità).</p>
-
-<ul>
-<li>Se un mediatore non è misurabile, l'impatto su quel canale non può essere stimato: la piattaforma deve segnalarlo chiaramente (warnings / confidence).</li>
-<li>Obiettivo: supportare decisioni sicure e "evidence-based" (interventi sperimentati altrove e adattati al contesto), senza spostare l'attenzione sul singolo individuo.</li>
-</ul>
-
-<h2>Output finale: una "lente" sul programma</h2>
-
-<p>Didaflow produce: (a) facts aggregati per anno, (b) KPI e mediatori con tracciabilità della sorgente, (c) flow multi-view, (d) simulazioni di interventi con trasparenza su cosa è stimabile e cosa no.</p>
+<h2 id="risultato">Il risultato</h2>
+<p>Una lente sul corso di studio, fatta di quattro cose: fotografie annuali aggregate; indicatori e mediatori, ognuno con la sua fonte; il percorso prima, durante e dopo; simulazioni degli interventi che dicono chiaramente che cosa si può stimare e che cosa no.</p>
 
       </div>
     </main>

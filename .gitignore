@@ -20,3 +20,7 @@ temp/
 node_modules/
 dist/
 .cache/
+
+# PDF del CV, generati dal workflow a ogni pubblicazione
+public/assets/pdf/cv-it.pdf
+public/assets/pdf/cv-en.pdf

@@ -8,12 +8,13 @@ HTML scritto a mano, un solo foglio di stile, nessuna dipendenza e nessuna fase 
 
 | Indirizzo | Cosa |
 |---|---|
-| `/` | home: tre blocchi, oggi (Didaflow, progetti), prima (CV), personale (quaderno, poesie e canti) |
+| `/` | home: chi sono e tre voci, lavoro, cv, quaderno |
+| `/lavoro/` | Didaflow e progetti |
 | `/quaderno/` | appunti di campo e di viaggio: funghi, giappone, sud-est asiatico, messico, calendario maya, marocco, vela, bagaglio, posti, letture |
 | `/poetics/` | poesie e canti (l'indirizzo è rimasto quello vecchio, così i link non si rompono) |
 | `/didaflow/` | Didaflow: la pagina e i cinque documenti di visione, strategia e implementazione |
-| `/progetti/` | progetti di oggi e di prima, con i repo |
-| `/cv/` | curriculum |
+| `/progetti/` | progetti di oggi e di prima, con i repo; `/progetti/ball-games/` è il gioco Ball Games (game design: Orphei) |
+| `/cv/` | curriculum; `/cv/en/` è la versione inglese, da tenere allineata. I PDF (`/assets/pdf/cv-it.pdf`, `cv-en.pdf`) li genera il workflow a ogni pubblicazione: non vanno committati |
 | `/archivio-didaflow/…` | solo pagine di rimando verso `/didaflow/…` (GitHub Pages non fa reindirizzamenti) |
 | `/404.html` | pagina di errore, con un solo link alla home |
 
