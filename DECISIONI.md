@@ -72,4 +72,4 @@ Le scelte prese sul sito, con il perché, per chi ci mette mano dopo (persone o 
 - Prima di caricare il sito il workflow:
   - genera la favicon dall'immagine del profilo GitHub; se il download fallisce restano le icone in `assets/img/`;
   - genera `cv-it.pdf` e `cv-en.pdf` stampando `/cv/` e `/cv/en/` con Chrome.
-- Il caricamento usa `actions/upload-pages-artifact@v4`. Ogni tanto il passo "Deploy to GitHub Pages" fallisce con "Fetching artifact metadata failed": è un problema di GitHub, basta rilanciare i job falliti.
+- Il caricamento usa `actions/upload-pages-artifact@v4`. Ogni tanto il passo "Deploy to GitHub Pages" fallisce con "Fetching artifact metadata failed", un problema di GitHub: il workflow aspetta un minuto e riprova una volta da solo. Se fallisce anche il secondo tentativo, si rilanciano i job falliti più tardi.
