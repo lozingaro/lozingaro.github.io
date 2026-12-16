@@ -38,6 +38,10 @@ public/                  quello che viene pubblicato
 .github/workflows/static.yml   pubblicazione su GitHub Pages
 ```
 
+## Decisioni
+
+Le scelte prese sul sito, con il perché, sono in [DECISIONI.md](DECISIONI.md): leggilo prima di cambiare privacy, bagaglio, CV o workflow.
+
 ## Convenzioni
 
 - Titolo della scheda: `pagina — lozingaro`.
